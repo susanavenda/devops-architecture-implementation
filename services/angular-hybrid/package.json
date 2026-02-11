@@ -1,0 +1,48 @@
+{
+  "name": "angular-hybrid-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hybrid Angular application demonstrating migration from AngularJS to modern Angular",
+  "author": "Susana Venda",
+  "license": "UNLICENSED",
+  "keywords": [
+    "angular",
+    "angularjs",
+    "hybrid",
+    "migration",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/susanavenda/angular-hybrid-app.git"
+  },
+  "scripts": {
+    "build": "rimraf dist && webpack --bail --progress --profile",
+    "dev": "webpack-dev-server --history-api-fallback --inline --progress --open --watch",
+    "start": "npm run dev",
+    "test": "echo \"No tests specified\" && exit 0",
+    "test:coverage": "echo \"No coverage configured\" && exit 0",
+    "lint": "echo \"No lint script configured\" && exit 0",
+    "format": "prettier --write \"src/**/*.{js,ts,json}\"",
+    "format:check": "prettier --check \"src/**/*.{js,ts,json}\"",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "angular": "^1.8.3"
+  },
+  "devDependencies": {
+    "@types/angular": "^1.8.2",
+    "html-webpack-plugin": "^5.6.3",
+    "prettier": "^3.8.1",
+    "rimraf": "^6.0.1",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.7.2",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

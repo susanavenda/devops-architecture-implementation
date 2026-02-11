@@ -1,0 +1,11 @@
+# Keep folder but ignore extracted frames (can be many/large)
+output/*
+!output/.gitkeep
+# So the document appears in the tree: allow subfolders, then only document.md
+!output/*/
+output/*/*
+!output/*/document.md
+
+# Ignore any videos left in input if you don't want them in git
+# input/*.MOV
+# input/*.mp4

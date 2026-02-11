@@ -1,0 +1,86 @@
+name: CodeQL Analysis
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java
+            working-dir: docker/java
+          - language: java
+            working-dir: apps/practice-platform
+          - language: java
+            working-dir: apps/spring-boot-demo
+          - language: python
+            working-dir: docker/python
+          - language: javascript
+            working-dir: apps/angular-hybrid
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          queries: +security-and-quality
+
+      - name: Setup Java
+        if: matrix.language == 'java'
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Setup Python
+        if: matrix.language == 'python'
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Setup Node.js
+        if: matrix.language == 'javascript'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Build Java
+        if: matrix.language == 'java'
+        working-directory: ${{ matrix.working-dir }}
+        run: mvn clean compile -DskipTests
+
+      - name: Build Python
+        if: matrix.language == 'python'
+        working-directory: ${{ matrix.working-dir }}
+        run: pip install -r requirements.txt
+
+      - name: Build JavaScript
+        if: matrix.language == 'javascript'
+        working-directory: ${{ matrix.working-dir }}
+        run: npm ci || npm install && (npm run build || true)
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"

@@ -1,0 +1,90 @@
+# ML Model Server Deployment (KServe-style)
+# For serving trained models as HTTP inference endpoints
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-model-server
+  namespace: default
+  labels:
+    app: ml-model-server
+    component: inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ml-model-server
+  template:
+    metadata:
+      labels:
+        app: ml-model-server
+        component: inference
+    spec:
+      # Use GPU node pool when available
+      # nodeSelector:
+      #   workload-type: ml
+      containers:
+        - name: model-server
+          image: mlmodel-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: MODEL_PATH
+              value: "/models"
+            - name: S3_MODEL_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: ml-model-config
+                  key: S3_MODEL_BUCKET
+          resources:
+            requests:
+              memory: "2Gi"
+              cpu: "1000m"
+              # nvidia.com/gpu: "1"  # Uncomment for GPU
+            limits:
+              memory: "4Gi"
+              cpu: "2000m"
+              # nvidia.com/gpu: "1"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 5
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models
+      volumes:
+        - name: model-cache
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ml-model-server
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 8080
+      name: http
+  selector:
+    app: ml-model-server
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ml-model-config
+  namespace: default
+data:
+  S3_MODEL_BUCKET: "devops-architecture-ml-models"
+  MODEL_LOAD_TIMEOUT: "60"

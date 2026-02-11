@@ -1,0 +1,89 @@
+# Istio VirtualService for API Gateway routing
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: secure-document-api
+  namespace: secure-document-api
+spec:
+  hosts:
+  - api.example.com
+  gateways:
+  - istio-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /api/v1/auth
+    route:
+    - destination:
+        host: identity-service
+        port:
+          number: 80
+      weight: 100
+    timeout: 30s
+    retries:
+      attempts: 3
+      perTryTimeout: 10s
+      retryOn: 5xx,gateway-error,connect-failure,refused-stream
+  
+  - match:
+    - uri:
+        prefix: /api/v1/documents
+    route:
+    - destination:
+        host: document-upload-service
+        port:
+          number: 80
+      weight: 100
+    timeout: 60s
+    retries:
+      attempts: 2
+      perTryTimeout: 30s
+    fault:
+      delay:
+        percentage:
+          value: 0.1
+        fixedDelay: 5s
+  
+  - match:
+    - uri:
+        prefix: /api/v1/search
+    route:
+    - destination:
+        host: search-service
+        port:
+          number: 80
+      weight: 100
+    timeout: 5s
+  
+  - route:
+    - destination:
+        host: api-gateway
+        port:
+          number: 80
+      weight: 100
+---
+# DestinationRule for mTLS
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: secure-document-api-mtls
+  namespace: secure-document-api
+spec:
+  host: "*.secure-document-api.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+    connectionPool:
+      tcp:
+        maxConnections: 100
+      http:
+        http1MaxPendingRequests: 10
+        http2MaxRequests: 100
+        maxRequestsPerConnection: 10
+      timeout: 30s
+    outlierDetection:
+      consecutiveErrors: 3
+      interval: 30s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50
+      minHealthPercent: 50

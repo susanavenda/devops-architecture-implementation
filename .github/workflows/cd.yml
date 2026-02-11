@@ -1,0 +1,31 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure kubectl
+        run: |
+          echo "Configure EKS access (set EKS_CLUSTER_NAME, AWS_REGION in environment)"
+          # aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER_NAME
+
+      - name: Apply Kubernetes manifests
+        run: |
+          echo "Apply K8s manifests when cluster is available"
+          # kubectl apply -f kubernetes/ --recursive
+
+      - name: Deploy summary
+        run: |
+          echo "CD pipeline ready - connect EKS credentials to enable deployment"

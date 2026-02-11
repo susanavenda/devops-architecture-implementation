@@ -1,0 +1,30 @@
+# MLOps Training Pipeline
+# Related: AI/ML Infrastructure & LLMOps Patterns article
+
+name: ML Training Pipeline
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    paths:
+      - 'ai-ml-infrastructure/**'
+
+jobs:
+  train-model:
+    name: Train Model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r ai-ml-infrastructure/docker/model-server/requirements.txt
+
+      - name: Run training (placeholder)
+        run: echo "Implement training with scikit-learn, PyTorch, etc."

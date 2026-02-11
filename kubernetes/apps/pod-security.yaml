@@ -1,0 +1,34 @@
+# Pod Security - Restrictive defaults for workload hardening
+# Aligns with Kubernetes Pod Security Standards (restricted/baseline)
+# Ref: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-arch
+  labels:
+    name: devops-arch
+    # Optional: Enforce Pod Security at namespace level (requires K8s 1.25+)
+    # pod-security.kubernetes.io/enforce: restricted
+    # pod-security.kubernetes.io/audit: restricted
+    # pod-security.kubernetes.io/warn: restricted
+---
+# Pod template reference - apply these to Deployments
+# These are documented for inclusion in Deployment spec
+# Already implemented in deployment.yaml:
+#   - runAsNonRoot: true
+#   - runAsUser: 1000
+#   - fsGroup: 1000
+#
+# Additional recommended settings for restricted profile:
+#   securityContext:
+#     runAsNonRoot: true
+#     runAsUser: 1000
+#     runAsGroup: 1000
+#     fsGroup: 1000
+#     seccompProfile:
+#       type: RuntimeDefault
+#     allowPrivilegeEscalation: false
+#     readOnlyRootFilesystem: true  # If app supports it
+#     capabilities:
+#       drop: ["ALL"]

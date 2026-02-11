@@ -1,0 +1,39 @@
+# Auto-generated project configuration
+# Generated: 2026-02-09 15:01:18 UTC
+
+project:
+  name: ${PROJECT_NAME}
+  repository: ${GITHUB_REPOSITORY}
+  default-branch: ${GITHUB_REF_NAME:-main}
+
+language:
+  type: java
+  runtime-version: 21
+
+build:
+  install-command: mvn -B dependency:resolve
+  build-command: mvn -B clean package
+  test-command: mvn -B test
+  lint-command: mvn -B checkstyle:check
+  format-command: ${FORMAT_COMMAND:-}
+
+paths:
+  working-directory: .
+  build-artifacts: target/*.jar
+  coverage: target/site/jacoco/jacoco.xml
+
+security:
+  enable-sast: true
+  enable-dependency-scan: true
+  enable-secrets-scan: true
+  enable-container-scan: true
+  enable-infrastructure-scan: true
+  fail-on-vulnerabilities: true
+
+infrastructure:
+  terraform-version: 1.6.0
+  infrastructure-path: infrastructure
+
+devops-toolkit:
+  repository: susanavenda/devops-toolkit
+  branch: main

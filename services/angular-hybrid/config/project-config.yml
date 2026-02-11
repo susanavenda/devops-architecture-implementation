@@ -1,0 +1,39 @@
+# Auto-generated project configuration
+# Generated: 2026-02-09 15:01:18 UTC
+
+project:
+  name: ${PROJECT_NAME}
+  repository: ${GITHUB_REPOSITORY}
+  default-branch: ${GITHUB_REF_NAME:-main}
+
+language:
+  type: nodejs
+  runtime-version: 20
+
+build:
+  install-command: npm ci
+  build-command: npm run build
+  test-command: npm test
+  lint-command: npm run lint
+  format-command: ${FORMAT_COMMAND:-}
+
+paths:
+  working-directory: .
+  build-artifacts: dist
+  coverage: coverage/lcov.info
+
+security:
+  enable-sast: true
+  enable-dependency-scan: true
+  enable-secrets-scan: true
+  enable-container-scan: true
+  enable-infrastructure-scan: true
+  fail-on-vulnerabilities: true
+
+infrastructure:
+  terraform-version: 1.6.0
+  infrastructure-path: infrastructure
+
+devops-toolkit:
+  repository: susanavenda/devops-toolkit
+  branch: main

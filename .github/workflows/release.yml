@@ -1,0 +1,13 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    uses: susanavenda/devops-libs/.github/workflows/release.yml@main
+    with:
+      changelog_path: 'CHANGELOG.md'
+    secrets: inherit

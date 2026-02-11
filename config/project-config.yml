@@ -1,0 +1,41 @@
+# DevOps Platform - Project Configuration
+# Microservices consume devops-libs (independent repo)
+
+project:
+  name: Architecture Governance Factory
+  description: Governance flow — RFP → Ingest (ASRs) → Design (HLD) → License (Compliance) → Build (Implementation)
+
+language:
+  type: multi
+  runtimes:
+    - java: "21"
+    - python: "3.12"
+    - node: "20"
+
+build:
+  working-directory: .
+  build-artifacts: []
+
+paths:
+  infrastructure: infrastructure
+  kubernetes: kubernetes
+  services: services
+  workflows: workflows
+  content: content
+  tools: tools
+
+security:
+  enable-sast: true
+  enable-dependency-scan: true
+  enable-secrets-scan: true
+  enable-container-scan: true
+  enable-infrastructure-scan: true
+
+infrastructure:
+  terraform-version: "1.6.0"
+  infrastructure-path: infrastructure
+
+devops-libs:
+  # Independent repo - consumed via git ref
+  repo: git::https://github.com/susanavenda/devops-libs
+  ref: main

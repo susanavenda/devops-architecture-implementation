@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Architecture Governance Factory"
+message: "If you use this project, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: "Architecture Governance Factory"
+    affiliation: "DevOps Architecture"
+url: "https://github.com/susanavenda/devops-architecture-implementation"
+date-released: "2026-02-11"
+keywords:
+  - architecture-governance
+  - spec-driven-development
+  - RFP
+  - ADR
+  - C4-model
+  - hexagonal-architecture
+license: MIT
+repository-code: "https://github.com/susanavenda/devops-architecture-implementation"

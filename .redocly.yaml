@@ -1,0 +1,6 @@
+rules:
+  operation-operationId: error
+  security-defined: off
+  info-license-strict: off
+  no-server-example.com: off
+  no-invalid-schema-examples: off

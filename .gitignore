@@ -1,0 +1,52 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Build / runtime
+target/
+build/
+.gradle/
+bin/
+dist/
+node_modules/
+*.jar
+*.war
+*.class
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+secrets/
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Logs
+*.log
+logs/
+
+# Generated C4 diagrams
+workflows/spec-driven/02-design/c4/diagrams/

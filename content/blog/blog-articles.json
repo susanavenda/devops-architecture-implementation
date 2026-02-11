@@ -1,0 +1,17 @@
+{
+  "mainBlog": {
+    "title": "DevOps Architecture Blog",
+    "url": "https://sprinkle-stinger-24d.notion.site/DevOps-Architecture-Blog-82e724403aea47d481f3f88310c816e4",
+    "description": "Tech articles and architecture insights. Architecture Governance Factory: RFP → Architecture → Implementation.",
+    "implementation": "devops-architecture-implementation"
+  },
+  "articles": [
+    {
+      "title": "AI/ML Infrastructure & LLMOps Patterns",
+      "url": "https://sprinkle-stinger-24d.notion.site/AI-ML-Infrastructure-LLMOps-Patterns-de060819daf04b1eadd607a602d48686",
+      "description": "LLMOps, MLOps infrastructure patterns",
+      "implementation": "devops-architecture-implementation/ai-ml-infrastructure",
+      "status": "implemented"
+    }
+  ]
+}

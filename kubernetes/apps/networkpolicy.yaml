@@ -1,0 +1,37 @@
+# NetworkPolicy - Workload isolation (optional - requires CNI with NetworkPolicy support)
+# Best practice: Zero-trust network segmentation per [GCP K8s], [Red Hat K8s]
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: devops-arch-api-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: devops-arch-api
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 80

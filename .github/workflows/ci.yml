@@ -1,0 +1,111 @@
+# CI Pipeline - Two-Tier Strategy
+# Rapid (<10 min): PRs, feature branches - fast feedback
+# Full: main/develop merge - comprehensive security + deployment
+# Ref: GCP K8s CI/CD best practices, State of DevOps 2024
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # === RAPID PIPELINE (<10 min target) - Runs on every push/PR ===
+  rapid-validate:
+    name: Rapid Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docs structure validate
+        run: bash scripts/validate-docs.sh
+      - name: OpenAPI spec validate
+        run: bash scripts/validate-openapi.sh
+      - name: Markdown lint
+        run: bash scripts/lint-markdown.sh
+      - name: Terraform Validate
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.0"
+      - run: terraform init -backend=false
+        working-directory: infrastructure
+      - run: terraform validate
+        working-directory: infrastructure
+      - run: terraform fmt -check -recursive -diff
+        working-directory: infrastructure
+
+  rapid-docker:
+    name: Rapid Docker Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        service: [api-python, api-java]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.service }}
+        uses: docker/build-push-action@v6
+        with:
+          context: services/${{ matrix.service }}
+          file: services/${{ matrix.service }}/Dockerfile
+          push: false
+          tags: devops-arch:${{ matrix.service }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  rapid-microservices:
+    name: Rapid Microservices Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - path: services/practice-platform
+            type: maven
+          - path: services/spring-boot-demo
+            type: maven
+          - path: services/angular-hybrid
+            type: npm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.service.path }}
+        run: |
+          if [ "${{ matrix.service.type }}" = "maven" ]; then
+            cd ${{ matrix.service.path }}
+            mvn -B dependency:resolve
+            mvn -B clean test
+          elif [ "${{ matrix.service.type }}" = "npm" ]; then
+            cd ${{ matrix.service.path }}
+            npm ci
+            npm run build
+          fi
+
+  rapid-c4:
+    name: C4 Model Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Structurizr DSL
+        run: |
+          docker run --rm -v $PWD:/workspace -w /workspace structurizr/cli validate \
+            -workspace workflows/spec-driven/02-design/c4/structurizr.dsl
+
+  # === FULL PIPELINE - Runs on main/develop (post-merge) ===
+  # Consumes devops-libs (independent repo) reusable workflow
+  full-infrastructure-security:
+    name: Infrastructure Security
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    uses: susanavenda/devops-libs/.github/workflows/infrastructure-security.yml@main
+    with:
+      terraform-version: "1.6.0"
+      working-directory: infrastructure
+    needs: [rapid-validate]
