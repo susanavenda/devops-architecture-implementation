@@ -1,0 +1,29 @@
+# Ansible Automation Platform (AAP) Installer Inventory
+# Copy to AAP installer directory and edit hostnames/IPs
+# Ref: https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/
+
+[automationcontroller]
+controller-01.example.com
+controller-02.example.com
+
+[automationhub]
+hub-01.example.com
+
+[database]
+# External PostgreSQL host (or omit if installer-managed)
+pg-host.example.com
+
+[all:vars]
+# PostgreSQL (external - required for HA)
+pg_host=pg-host.example.com
+pg_port=5432
+pg_database=awx
+pg_username=awx
+# pg_password: use vault or -e
+
+# Redis
+redis_host=redis-host.example.com
+redis_port=6379
+
+# AAP admin (created during install)
+admin_password=  # set via vault or -e

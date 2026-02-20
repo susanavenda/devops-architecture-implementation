@@ -31,12 +31,12 @@ Full principles: [docs/reference/constitution.md](docs/reference/constitution.md
 
 | Type | Purpose |
 |------|---------|
-| [tutorials/](docs/tutorials/) | Getting started, first flow walkthrough |
+| [tutorials/](docs/tutorials/) | [Learn the Factory](docs/tutorials/learn-the-factory.md), getting started |
 | [how-to/](docs/how-to/) | Add RFP, run stages, upkeep docs |
 | [reference/](docs/reference/) | Governance flow, ADR index, constitution |
 | [explanation/](docs/explanation/) | C4 model, traceability, market practices |
 
-**Quick links:** [Governance Flow](docs/reference/GOVERNANCE-FLOW.md) · [ADR Index](docs/reference/adr-index.md) · [How to Upkeep](docs/how-to/upkeep-docs.md) · [Architecture Overview](docs/explanation/architecture-overview.md) (Mermaid diagrams) · [AGENTS.md](AGENTS.md) (AI assistant guidance)
+**Quick links:** [Governance Flow](docs/reference/GOVERNANCE-FLOW.md) · [ADR Index](docs/reference/adr-index.md) · [Repo Ecosystem](docs/reference/REPOS.md) · [How to Upkeep](docs/how-to/upkeep-docs.md) · [Architecture Overview](docs/explanation/architecture-overview.md) (Mermaid diagrams) · [AGENTS.md](AGENTS.md) (AI assistant guidance)
 
 ## Workflow Location
 

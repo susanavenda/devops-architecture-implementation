@@ -1,0 +1,30 @@
+# Automation Mesh Execution Node — Per Region
+#
+# Deploy execution (and optionally hop) mesh nodes in each region/continent.
+# Ref: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.3/html-single/red_hat_ansible_automation_platform_automation_mesh_guide/
+#      https://www.redhat.com/en/blog/aap-2.3-introducing-remote-execution-mesh-nodes-for-openshift
+#
+# Regions: americas | emea | apac | (adapt per continent)
+#
+# Steps:
+# 1. Deploy mesh node workloads in each region's OpenShift cluster (or node pool)
+# 2. Configure receptor connections: Control → Hop (per region) → Execution
+# 3. Register in AAP: Settings → Instance Groups → Add mesh node
+# 4. Create instance groups: region-americas, region-emea, region-apac
+# 5. Assign job templates to instance groups for regional execution
+#
+# Node placement:
+# - Use nodeSelector / topologyKey to place in correct region/datacenter
+# - Example: nodeSelector: topology.kubernetes.io/region=us-east-1
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mesh-region-config
+  namespace: aap
+data:
+  regions: |
+    americas: 2-4 execution nodes, 1 hop
+    emea:     2-4 execution nodes, 1 hop
+    apac:     2-4 execution nodes, 1 hop
+  # Scale execution nodes by target count (~5K per region)

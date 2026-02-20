@@ -59,7 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Consolidated project structure** - All DevOps projects merged into one
-  - `toolkit/` - Embedded devops-toolkit (workflows, Terraform modules, Ansible)
+  - Uses devops-libs (workflows, Terraform modules, Ansible)
   - `apps/` - practice-platform, spring-boot-demo, containerized, angular-hybrid
   - `workflows/spec-driven/` - Spec-driven architecture factory
   - `content/blog/` - Blog metadata

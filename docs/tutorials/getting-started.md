@@ -13,10 +13,10 @@ Learn the Architecture Governance Factory by walking through the example RFP.
 ### 1. Read the RFP
 
 ```bash
-cat workflows/spec-driven/01-ingest/rfp-secure-document-api.txt
+cat workflows/spec-driven/01-ingest/rfp-automation-platform.txt
 ```
 
-This is the **input**—business requirements for a Secure Document Management API.
+This is the **input**—Comprehensive Technical Requirements: Cursus Bridge (Scheduler, Workflow Engine, Compliance Gate); Runners (Ansible, Puppet, Terraform, WSUS); 20K machines; full integration map (ServiceNow, CyberArk, Qualys, ELK, Dynatrace); DORA 2025.
 
 ### 2. Follow the Flow
 

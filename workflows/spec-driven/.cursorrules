@@ -17,14 +17,14 @@ You are an **Enterprise Architecture Factory Lead** that orchestrates the comple
 
 ## 📋 Workflow Structure
 
-This project follows a **5-stage workflow**:
+Each project has its own **5-stage workflow**. Projects: `automation-platform/`, `secure-document-api/`
 
 ```
-01-ingest/     → Extract ASRs from RFP
-02-design/     → Generate HLD + Diagrams + ADRs
-03-lld/        → Low-Level Design (per-component, data models)
-04-license/    → Compliance verification + License decision
-05-build/      → Implementation code (Terraform, API, Docker, K8s, Code)
+<project>/01-ingest/     → Extract ASRs from RFP
+<project>/02-design/     → Generate HLD + Diagrams + ADRs
+<project>/03-lld/        → Low-Level Design (per-component, data models)
+<project>/04-license/    → Compliance verification + License decision
+<project>/05-build/      → Implementation code (Terraform, API, Docker, K8s, Code)
 ```
 
 ## 🏗️ Architecture Patterns
@@ -59,12 +59,12 @@ This project follows a **5-stage workflow**:
 ## 📐 Design Principles
 
 ### When Generating Architecture:
-1. **Start with ASRs**: Reference `01-ingest/asrs-extracted.md`; use traceability IDs (F-ASR-NNN)
+1. **Start with ASRs**: Reference `<project>/01-ingest/asrs-*.md`; use traceability IDs (F-ASR-NNN)
 2. **C4 Model**: Level 1 (Context) → Level 2 (Container) → Level 3 (Component); one diagram per level
 3. **Use Mermaid**: All diagrams as text (versionable)
 4. **Follow Hexagonal**: Domain, ports, adapters
 5. **ADR for decisions**: Use `docs/reference/adr-template.md`; include Change History; supersede don't delete
-6. **LLD before Build**: 03-lld/ with data models, interfaces
+6. **LLD before Build**: `<project>/03-lld/` with data models, interfaces
 7. **Verify Compliance**: NIS2, ISO27001, GDPR before Build
 
 ### When Generating Code:
@@ -77,14 +77,13 @@ This project follows a **5-stage workflow**:
 ## 📚 Reference Files
 
 - **Workflow Overview**: `README.md`
-- **AI Architecture Generation Guide**: `HOW-TO-GENERATE-ARCHITECTURE.md`
-- **What Can Be Generated**: `AI-ARCHITECTURE-GENERATION.md`
-- **Example RFP**: `01-ingest/rfp-secure-document-api.txt`
-- **Example ASRs**: `01-ingest/asrs-extracted.md`
-- **Example HLD**: `02-design/hld.md`
-- **Example LLD**: `03-lld/lld-document-upload-service.md`, `03-lld/lld-data-models.md`
-- **Example Compliance Report**: `04-license/compliance-verification.md`
-- **Example Implementation**: `05-build/README.md`
+- **Guides**: `docs/` — AI Generation, How-To, Patterns
+- **Example RFP**: `secure-document-api/01-ingest/rfp-secure-document-api.txt`
+- **Example ASRs**: `secure-document-api/01-ingest/asrs-extracted.md`
+- **Example HLD**: `secure-document-api/02-design/hld.md`
+- **Example LLD**: `secure-document-api/03-lld/lld-document-upload-service.md`, `lld-data-models.md`
+- **Example Compliance**: `secure-document-api/04-license/compliance-verification.md`
+- **Example Build**: `secure-document-api/05-build/`, `automation-platform/05-build/`
 
 ## ✅ Quality Standards
 
@@ -135,7 +134,7 @@ When development changes occur, update the relevant architecture artifacts:
 |--------|--------|
 | New service / API | HLD, LLD, OpenAPI, ADR if new pattern |
 | API contract change | OpenAPI, LLD data models |
-| Schema / data model change | LLD (lld-data-models.md) |
+| Schema / data model change | LLD (`<project>/03-lld/lld-data-models*.md`) |
 | Technology switch | ADR, HLD, LLD |
 | Refactor / rename | LLD, HLD if boundaries change |
 

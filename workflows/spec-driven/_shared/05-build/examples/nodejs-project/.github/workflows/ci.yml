@@ -1,0 +1,27 @@
+# Example: Using reusable workflows in a Node.js project
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    uses: susanavenda/devops-libs/.github/workflows/nodejs-ci.yml@main
+    with:
+      node-version: '20'
+      build-command: 'npm run build'
+      test-command: 'npm test'
+
+  docker:
+    needs: test
+    uses: susanavenda/devops-libs/.github/workflows/docker-build.yml@main
+    with:
+      image-name: 'my-nodejs-app'
+      tags: 'latest'
+    secrets:
+      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+      DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}

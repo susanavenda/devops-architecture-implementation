@@ -1,0 +1,14 @@
+# AAP Operator Subscription
+# Install from OperatorHub (redhat-operators)
+# Requires OpenShift 4.12+
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: ansible-automation-platform-operator
+  namespace: openshift-operators
+spec:
+  channel: stable-2.6
+  name: ansible-automation-platform-operator
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  installPlanApproval: Manual

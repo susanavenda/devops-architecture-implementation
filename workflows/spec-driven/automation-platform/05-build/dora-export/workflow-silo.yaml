@@ -1,0 +1,22 @@
+# DORA Exit — BASE-006 RHEL Lifecycle (Silo)
+# Export structure; create in AAP
+# Ref: Comprehensive Technical Requirements (Notion)
+name: BASE-006-RHEL-Lifestyle
+description: Silo protocol — Quiesce → Auth → Execute → Validate → Resume
+job_templates:
+  - puppet_quiesce
+  - rhel_dnf_patch    # Uses CyberArk credential; runs on mesh exec node
+  - qualys_validate
+  - puppet_resume
+workflow_nodes:
+  - id: 1
+    template: puppet_quiesce
+    success: [2]
+  - id: 2
+    template: rhel_dnf_patch
+    success: [3]
+  - id: 3
+    template: qualys_validate
+    success: [4]
+  - id: 4
+    template: puppet_resume

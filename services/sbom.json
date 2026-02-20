@@ -1,0 +1,104 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:devops-arch-services-1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-02-11T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "devops-architecture-implementation",
+        "name": "services-catalog",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "devops-architecture-implementation-services",
+      "version": "1.0.0",
+      "description": "Microservice catalog for Architecture Governance Factory"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "name": "practice-platform",
+      "version": "1.0.0",
+      "description": "DevOps learning platform — Spring Boot, ArchUnit, Docker, K8s, Terraform",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/practice-platform",
+      "properties": [
+        { "name": "language", "value": "java" },
+        { "name": "runtime", "value": "spring-boot-3.4.1" },
+        { "name": "java", "value": "21" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "spring-boot-demo",
+      "version": "1.0.0",
+      "description": "Spring Boot REST API demo",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/spring-boot-demo",
+      "properties": [
+        { "name": "language", "value": "java" },
+        { "name": "runtime", "value": "spring-boot-3.4.1" },
+        { "name": "java", "value": "21" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "angular-hybrid",
+      "version": "1.0.0",
+      "description": "AngularJS → Angular migration hybrid",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/angular-hybrid",
+      "properties": [
+        { "name": "language", "value": "typescript" },
+        { "name": "runtime", "value": "node" },
+        { "name": "framework", "value": "angular-1.8,webpack-5" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "api-java",
+      "version": "1.0.0",
+      "description": "Java REST API demo",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/api-java",
+      "properties": [
+        { "name": "language", "value": "java" },
+        { "name": "runtime", "value": "spring-boot" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "api-python",
+      "version": "1.0.0",
+      "description": "Python FastAPI demo — health, metrics",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/api-python",
+      "properties": [
+        { "name": "language", "value": "python" },
+        { "name": "runtime", "value": "fastapi" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "containerized",
+      "version": "1.0.0",
+      "description": "Container configs, Terraform — multi-language examples",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/containerized",
+      "properties": [
+        { "name": "type", "value": "infrastructure" },
+        { "name": "languages", "value": "java,nodejs,php,go" }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "observability-platform",
+      "version": "1.0.0",
+      "description": "OpenTelemetry demo — tracing, metrics, APM",
+      "purl": "pkg:github/susanavenda/devops-architecture-implementation@services/observability-platform",
+      "properties": [
+        { "name": "type", "value": "observability" },
+        { "name": "submodules", "value": "opentelemetry-java,kafka-apm-java" }
+      ]
+    }
+  ],
+}

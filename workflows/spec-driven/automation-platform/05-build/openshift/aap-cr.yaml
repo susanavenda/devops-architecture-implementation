@@ -1,0 +1,25 @@
+# AnsibleAutomationPlatform Custom Resource
+# Deploys Controller, Hub, PostgreSQL (operator-managed)
+# Ref: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/
+apiVersion: automation.ansible.com/v1beta1
+kind: AnsibleAutomationPlatform
+metadata:
+  name: aap
+  namespace: aap
+spec:
+  # Controller (HA: 2 replicas)
+  automation_controller:
+    replica_count: 2
+  # Private Automation Hub
+  private_automation_hub:
+    replica_count: 1
+  # PostgreSQL: operator-managed by default
+  # For external DB, create secret and set:
+  # postgres_configuration_secret: aap-pg-connection
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aap
+  labels:
+    name: aap

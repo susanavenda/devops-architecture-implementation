@@ -1,0 +1,55 @@
+---
+# RHEL DNF Patch Playbook
+# Silo Protocol — Execute step
+# Run as AAP job template; uses CyberArk credential lookup (JIT)
+# DORA: Plain YAML — exportable, no vendor lock-in
+
+- name: RHEL OS Patching via DNF
+  hosts: "{{ target_hosts | default('all') }}"
+  become: true
+  gather_facts: true
+
+  vars:
+    reboot_required: false
+
+  tasks:
+    - name: Check if DNF is available
+      ansible.builtin.command: which dnf
+      register: dnf_check
+      failed_when: false
+      changed_when: false
+
+    - name: Update package cache
+      ansible.builtin.dnf:
+        update_cache: true
+      when: dnf_check.rc == 0
+
+    - name: Apply security updates
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        security: true
+        update_only: true
+      register: dnf_result
+      when: dnf_check.rc == 0
+
+    - name: Check if reboot is required
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_file
+      failed_when: false
+
+    - name: Set reboot flag
+      ansible.builtin.set_fact:
+        reboot_required: true
+      when:
+        - dnf_result is changed
+        - ansible_distribution_major_version is defined
+      # RHEL: often kernel updates require reboot
+
+    - name: Reboot if required
+      ansible.builtin.reboot:
+        msg: "Reboot triggered by patch run"
+        connect_timeout: 5
+        reboot_timeout: 300
+      when: reboot_required | default(false)

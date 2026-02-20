@@ -1,0 +1,17 @@
+# AAP Installer Variables
+# Copy to group_vars/all.yml in installer dir; use ansible-vault for secrets
+
+---
+# PostgreSQL (external)
+pg_host: "{{ pg_host | default('localhost') }}"
+pg_port: 5432
+pg_database: awx
+pg_username: awx
+# pg_password: "{{ vault_pg_password }}"
+
+# Redis
+redis_host: "{{ redis_host | default('localhost') }}"
+redis_port: 6379
+
+# AAP version (match installer)
+# aap_version: "2.4"

@@ -62,7 +62,7 @@ This project implements:
 - **Dependency Scanning:** OWASP Dependency Check (Maven)
 - **Secrets Scanning:** TruffleHog, Gitleaks
 - **Container Scanning:** Trivy
-- **Infrastructure Scanning:** Checkov (via devops-toolkit)
+- **Infrastructure Scanning:** Checkov (via devops-libs)
 
 ## Compliance
 

@@ -14,4 +14,6 @@ The Spec-Driven Architecture Factory transforms business requirements into imple
 4. **04-license/** - Compliance verification, License to Build
 5. **05-build/** - Terraform, OpenAPI, Docker, Kubernetes, application code
 
+**Default example:** Automation Platform 2025 — Cursus Bridge (Comprehensive Technical Requirements, Notion); AAP on OpenShift; 20K machines; full integration map
+
 See [spec-driven/README.md](spec-driven/README.md) for full documentation.

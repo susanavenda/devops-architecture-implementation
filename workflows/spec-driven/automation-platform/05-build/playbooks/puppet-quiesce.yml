@@ -1,0 +1,10 @@
+---
+# Silo Step 1: Quiesce — Disable Puppet agent on target nodes
+# Run as AAP job template; targets = RHEL/Puppet nodes
+- name: Disable Puppet agent (Quiesce)
+  hosts: "{{ target_hosts | default('all') }}"
+  become: true
+  tasks:
+    - name: Disable Puppet agent
+      ansible.builtin.command: puppet agent --disable "Silo patch run {{ execution_uuid | default(job_id) }}"
+      changed_when: true

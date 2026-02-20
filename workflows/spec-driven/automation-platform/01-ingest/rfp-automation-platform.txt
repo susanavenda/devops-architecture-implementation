@@ -1,0 +1,121 @@
+Request for Proposal: Comprehensive Technical Requirements — Automation Platform 2025
+
+Source: Comprehensive Technical Requirements (Notion reference)
+Category: Infrastructure & DevOps, AAP Red Hat Reference
+
+================================================================================
+1. CORE FUNCTIONAL ARCHITECTURE (THE GRID)
+================================================================================
+
+1.1 Workflow & Execution Engine
+
+- SCHED-01: Scheduler — Advanced scheduling; maintenance windows; cron-based tasks; priority queuing.
+- SCHED-02: Workflow Engine — Orchestration of multi-step workflows; state machine; compliance gates.
+- Compliance Gate — Validation step before/after execution; DORA, security checks.
+
+1.2 Automation Toolchain Support (The "Runners")
+
+- Ansible — Ad-hoc tasks; patching; configuration; RHEL/Linux.
+- Puppet — Desired state management; drift detection; baseline enforcement.
+- Terraform / Packer — Infrastructure provisioning; image build.
+- WSUS — Windows patching; Windows lifecycle management.
+
+Constraint: Puppet (desired state) and Ansible (orchestration) must coexist on RHEL. "Silo" protocol required to prevent conflict.
+
+================================================================================
+2. INTEGRATION & ECOSYSTEM REQUIREMENTS
+================================================================================
+
+2.1 ITSM & Asset Management
+
+- ServiceNow CMDB — Change/Incident management; asset inventory; change linkage.
+- SharePoint — Config data (SPEX); bulk ingestion (Excel/CSV) for mass updates.
+
+2.2 Security & Identity
+
+- CyberArk / HashiCorp Vault — Secret management; JIT credential retrieval; no stored secrets in platform.
+- Active Directory / LDAP — Identity; RBAC.
+
+2.3 Observability & Security Scanning
+
+- ELK Stack — Log streaming; centralized logging.
+- Dynatrace — Telemetry; APM; metrics.
+- Qualys — Vulnerability scanning; scan-triggered remediation workflows.
+- Evertrust Horizon — Certificate lifecycle management.
+
+================================================================================
+3. INFRASTRUCTURE & SCALABILITY (THE SCALE)
+================================================================================
+
+3.1 Target Environment Support
+
+- VMware vSphere — VM inventory; snapshots; compute.
+- Azure / AWS / GCP — Cloud inventory; modules; multi-cloud.
+
+3.2 Scale & Performance (NFRs)
+
+- Target fleet: 20,000+ machines worldwide; multi-continent.
+- Deployment: Red Hat OpenShift; AAP Operator.
+- Automation Mesh: Distributed execution; execution nodes per region; control/hop/execution topology.
+- Concurrency: 5,000+ forks (via mesh).
+- Uptime: 99.9% (HA).
+- Responsiveness: UI/API < 200ms.
+
+================================================================================
+4. ARTIFACT & FILE MANAGEMENT
+================================================================================
+
+- JFrog Artifactory — Artifact storage; execution environments; collections.
+- Playbooks, templates, workflows in YAML; git-backed; exportable (DORA).
+
+================================================================================
+5. COMPLIANCE & REGULATORY REQUIREMENTS
+================================================================================
+
+- DORA 2025 — Exit strategy; audit trail; operational resilience.
+- Audit Trail: Every execution step with UUID traceable to ServiceNow Change ID.
+- Exit Strategy: All logic in human-readable YAML/JSON; no vendor lock-in.
+
+================================================================================
+6. TECHNICAL SOLUTION BLUEPRINT: THE CURSUS BRIDGE
+================================================================================
+
+6.1 The Core Conflict: Desired State vs. Orchestration
+
+- Puppet maintains desired state (drift detection).
+- Ansible performs orchestration (patching, ad-hoc).
+- Must not run concurrently on same node — Silo protocol.
+
+6.2 Cursus Layer — The Brain
+
+- Scheduler (SCHED-01)
+- Workflow Engine (SCHED-02)
+- Compliance Gate
+
+Northbound APIs: ServiceNow ITSM, SharePoint Config Data
+Southbound Protocols: SSH (RHEL/Linux), WinRM (Windows)
+Secret Management: CyberArk
+Telemetry: Qualys Vuln Scanning, ELK Log Streaming
+
+6.3 Execution Layer — The Muscle
+
+- Puppet (Desired State / Drift)
+- Ansible (Ad-hoc / Patching)
+- Terraform (Provisioning)
+- WSUS (Windows Patching)
+
+6.4 Workflow Architecture: RHEL Lifecycle (BASE-006)
+
+Silo protocol for RHEL/Puppet nodes:
+  Quiesce → Auth → Execute → Validate → Resume
+
+================================================================================
+7. RFP RESPONSE STRUCTURE
+================================================================================
+
+Proponents must provide:
+
+- Architecture Reference: C4 model of Automation Platform (Cursus Bridge; AAP on OpenShift; Mesh).
+- Workflow Samples: LLD sequence diagrams for RHEL lifecycle (BASE-006); Windows lifecycle.
+- Integration Map: ServiceNow, CyberArk, Qualys, Puppet, Ansible, Terraform, WSUS, vSphere, cloud.
+- DORA Statement: Exit strategy; audit trail; exportability.

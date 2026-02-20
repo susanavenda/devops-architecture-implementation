@@ -1,6 +1,6 @@
 # Infrastructure
 
-Infrastructure as Code using modules from [devops-toolkit](https://github.com/susanavenda/devops-toolkit).
+Infrastructure as Code using modules from [devops-libs](https://github.com/susanavenda/devops-libs).
 
 **Modules:**
 - VPC with public/private subnets
@@ -13,4 +13,4 @@ terraform plan
 terraform apply
 ```
 
-See [devops-toolkit](https://github.com/susanavenda/devops-toolkit) for module documentation.
+See [devops-libs](https://github.com/susanavenda/devops-libs) for module documentation.

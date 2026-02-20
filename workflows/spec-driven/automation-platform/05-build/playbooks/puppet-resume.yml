@@ -1,0 +1,14 @@
+---
+# Silo Step 5: Resume — Re-enable Puppet and run baseline
+# Run as AAP job template; targets = RHEL/Puppet nodes
+- name: Re-enable Puppet and run baseline (Resume)
+  hosts: "{{ target_hosts | default('all') }}"
+  become: true
+  tasks:
+    - name: Enable Puppet agent
+      ansible.builtin.command: puppet agent --enable
+      changed_when: true
+
+    - name: Run Puppet baseline
+      ansible.builtin.command: puppet agent -t
+      changed_when: true

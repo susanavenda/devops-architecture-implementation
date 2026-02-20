@@ -33,6 +33,9 @@ venv/
 *.iml
 .DS_Store
 
+# Profile README (separate repo, maintained at .profile-readme/)
+.profile-readme/
+
 # Secrets
 .env
 .env.local
@@ -49,4 +52,7 @@ kubeconfig
 logs/
 
 # Generated C4 diagrams
-workflows/spec-driven/02-design/c4/diagrams/
+workflows/spec-driven/*/02-design/c4/diagrams/
+
+# Bundled Structurizr CLI (downloaded by script)
+.structurizr-cli/

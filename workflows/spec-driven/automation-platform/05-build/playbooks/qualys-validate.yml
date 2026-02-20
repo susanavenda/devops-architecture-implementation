@@ -1,0 +1,22 @@
+---
+# Silo Step 4: Validate — Trigger Qualys scan and check result
+# Run as AAP job template; uses Qualys API (credential lookup)
+- name: Trigger Qualys post-patch scan (Validate)
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Trigger Qualys scan
+      uri:
+        url: "https://qualys-api.example.com/api/2.0/fo/scan/"
+        method: POST
+        # Add Qualys scan parameters; use credential for auth
+      register: qualys_trigger
+
+    - name: Wait for scan (poll)
+      uri:
+        url: "{{ qualys_status_url }}"
+        method: GET
+      register: scan_status
+      until: scan_status.json.status == "Finished"
+      retries: 30
+      delay: 60

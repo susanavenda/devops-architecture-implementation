@@ -1,0 +1,25 @@
+---
+# Windows Patching via WSUS / win_updates
+# Part of Windows Lifecycle workflow
+# Runs on mesh execution node; WinRM credential (CyberArk)
+- name: Windows OS Patching
+  hosts: "{{ target_hosts | default('windows') }}"
+  gather_facts: true
+  vars:
+    reboot_required: false
+  tasks:
+    - name: Install Windows updates
+      ansible.windows.win_updates:
+        category_names:
+          - SecurityUpdates
+          - CriticalUpdates
+        state: installed
+      register: win_updates
+      when: ansible_os_family == 'Windows'
+
+    - name: Reboot if required
+      ansible.windows.win_reboot:
+        msg: "Patch run reboot"
+      when:
+        - ansible_os_family == 'Windows'
+        - win_updates.reboot_required | default(false)

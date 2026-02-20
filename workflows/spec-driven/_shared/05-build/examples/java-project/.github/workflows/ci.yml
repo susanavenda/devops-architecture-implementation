@@ -1,0 +1,19 @@
+# Example: Using reusable workflows in a Java/Maven project
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    uses: susanavenda/devops-libs/.github/workflows/java-ci.yml@main
+    with:
+      java-version: '21'
+      build-command: 'mvn -B clean package'
+      test-command: 'mvn -B test'
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

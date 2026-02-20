@@ -1,0 +1,54 @@
+# DORA Exit Strategy — Integration Map (Exportable)
+# Source: Comprehensive Technical Requirements
+# Ref: https://sprinkle-stinger-24d.notion.site/Comprehensive-Technical-Requirements-Automation-Platform-2025-33cf9d0d0e754051a0fdba28ccfa2d34
+
+integrations:
+  northbound:
+    - name: ServiceNow
+      type: ITSM
+      purpose: CMDB, Change, Incident
+    - name: SharePoint
+      type: Config
+      purpose: SPEX bulk ingest
+
+  southbound:
+    - name: Qualys
+      type: Security
+      purpose: Vuln scan, remediation trigger
+    - name: VMware vSphere
+      type: Infrastructure
+      purpose: Inventory, snapshots
+    - name: AWS
+      type: Cloud
+      purpose: Inventory, provisioning
+    - name: Azure
+      type: Cloud
+      purpose: Inventory, provisioning
+    - name: GCP
+      type: Cloud
+      purpose: Inventory, provisioning
+    - name: Evertrust Horizon
+      type: Certificates
+      purpose: Cert lifecycle
+
+  secrets:
+    - name: CyberArk
+      type: Credential
+      purpose: JIT lookup
+    - name: HashiCorp Vault
+      type: Credential
+      purpose: JIT lookup
+
+  telemetry:
+    - name: ELK Stack
+      type: Logging
+      purpose: Log streaming
+    - name: Dynatrace
+      type: APM
+      purpose: Metrics, telemetry
+
+  runners:
+    - Ansible
+    - Puppet
+    - Terraform
+    - WSUS
