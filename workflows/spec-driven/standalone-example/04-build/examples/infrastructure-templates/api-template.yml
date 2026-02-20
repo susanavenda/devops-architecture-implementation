@@ -1,0 +1,35 @@
+# Example: API Infrastructure Template
+# Copy this to your project root as infrastructure-template.yml
+
+project:
+  name: my-api
+  environment: production
+
+application:
+  type: api
+  runtime: nodejs  # or java, python, go
+  port: 3000
+  health-check-path: /api/health
+
+scaling:
+  min-instances: 1
+  max-instances: 5
+  target-cpu: 70
+
+database:
+  enabled: true
+  type: postgresql
+  size: small
+
+networking:
+  ssl-enabled: true
+
+monitoring:
+  enabled: true
+  log-retention-days: 30
+  alerting-enabled: true
+
+security:
+  secrets-management: true
+  encryption-at-rest: true
+  encryption-in-transit: true

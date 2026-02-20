@@ -1,0 +1,37 @@
+# Example: Web Application Infrastructure Template
+# Copy this to your project root as infrastructure-template.yml
+
+project:
+  name: my-web-app
+  environment: production
+
+application:
+  type: web
+  runtime: nodejs
+  port: 8080
+  health-check-path: /health
+
+scaling:
+  min-instances: 2
+  max-instances: 10
+  target-cpu: 70
+
+database:
+  enabled: true
+  type: postgresql
+  size: medium
+
+networking:
+  domain: myapp.com
+  ssl-enabled: true
+  cdn-enabled: true
+
+monitoring:
+  enabled: true
+  log-retention-days: 90
+  alerting-enabled: true
+
+security:
+  secrets-management: true
+  encryption-at-rest: true
+  encryption-in-transit: true

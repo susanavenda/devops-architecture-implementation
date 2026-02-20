@@ -1,0 +1,35 @@
+# Example: Microservice Infrastructure Template
+# Copy this to your project root as infrastructure-template.yml
+
+project:
+  name: my-microservice
+  environment: production
+
+application:
+  type: microservice
+  runtime: java  # or nodejs, python, go
+  port: 8080
+  health-check-path: /actuator/health
+
+scaling:
+  min-instances: 2
+  max-instances: 10
+  target-cpu: 70
+
+database:
+  enabled: true
+  type: postgresql
+  size: medium
+
+networking:
+  ssl-enabled: true
+
+monitoring:
+  enabled: true
+  log-retention-days: 30
+  alerting-enabled: true
+
+security:
+  secrets-management: true
+  encryption-at-rest: true
+  encryption-in-transit: true

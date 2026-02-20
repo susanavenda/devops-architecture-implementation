@@ -11,9 +11,13 @@ Governance flow that turns an RFP into architecture and implementation using AI-
 | Project | Description |
 |---------|-------------|
 | [automation-platform/](automation-platform/) | Automation Platform 2025 — Cursus Bridge; AAP on OpenShift; ~20K machines |
-| [secure-document-api/](secure-document-api/) | Secure Document Management API |
+| [secure-document-api/](secure-document-api/) | Secure Document Management API (5-stage: Ingest → Design → LLD → License → Build) |
+| [standalone-example/](standalone-example/) | **4-stage** complete example: Ingest → Design → License → Build (simpler reference) |
 
-Each project has `01-ingest` → `05-build` stages. See project README for details.
+- **5-stage projects** (automation-platform, secure-document-api): `01-ingest` → `02-design` → `03-lld` → `04-license` → `05-build`
+- **4-stage** (standalone-example): `01-ingest` → `02-design` → `03-license` → `04-build`
+
+See each project README for details.
 
 ---
 
@@ -42,8 +46,9 @@ Each project has `01-ingest` → `05-build` stages. See project README for detai
 
 ```
 spec-driven/
-├── automation-platform/     # Full example: Cursus Bridge, Silo, DORA
-├── secure-document-api/     # Document API example
+├── automation-platform/     # 5-stage: Cursus Bridge, Silo, DORA
+├── secure-document-api/     # 5-stage: Document API example
+├── standalone-example/      # 4-stage: Complete Ingest→Design→License→Build reference
 ├── _shared/                 # Cross-cutting ADRs, examples
 └── docs/                   # Guides and patterns
 ```
